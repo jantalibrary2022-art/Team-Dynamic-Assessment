@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Team Dynamics Assessment — SHSRC Raipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f7f8fa;color:#1a1a2e;line-height:1.6}
+body.hi,body.hi input,body.hi button,body.hi select,body.hi textarea{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}
+.app{max-width:860px;margin:0 auto;padding:24px 16px;min-height:100vh}
+.card{background:#fff;border-radius:12px;padding:28px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid #eee}
+.card-top{border-top:3px solid var(--mc)}
+h1{font-family:'Source Serif 4',serif;font-size:28px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+body.hi h1{font-family:'Noto Sans Devanagari',serif}
+.sub{font-size:14px;color:#666;margin-bottom:24px;line-height:1.5}
+.mtitle{font-family:'Source Serif 4',serif;font-size:20px;font-weight:600;margin-bottom:2px}
+body.hi .mtitle{font-family:'Noto Sans Devanagari',serif}
+.msub{font-size:13px;color:#888;margin-bottom:20px}
+.qt{font-size:15px;line-height:1.7;color:#2a2a3e;margin-bottom:14px}
+body.hi .qt{font-size:14px;line-height:1.9}
+.qb{padding:16px 0;border-top:1px solid #f0f0f0}.qb:first-of-type{border-top:none}
+.qn{font-weight:600;margin-right:8px}
+.lr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lb{padding:8px 14px;border-radius:6px;font-size:13px;border:1px solid #ddd;background:#fafafa;color:#555;cursor:pointer;transition:.15s;white-space:nowrap}
+body.hi .lb{font-size:12px;padding:8px 10px}
+.lb:hover{border-color:#999;background:#f0f0f0}.lb.act{border-width:2px;font-weight:600}
+.so{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid #ddd;cursor:pointer;margin-bottom:8px;transition:.15s;font-size:14px;line-height:1.5;background:#fafafa}
+body.hi .so{font-size:13px;line-height:1.7}
+.so:hover{background:#f5f5f5;border-color:#bbb}.so.act{border-width:2px}
+.ro{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.ri{width:10px;height:10px;border-radius:50%}
+.pbar{height:6px;border-radius:3px;background:#eee;overflow:hidden;margin-bottom:8px}
+.pfill{height:100%;border-radius:3px;transition:width .4s ease}
+.btn{padding:12px 32px;border-radius:8px;border:none;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{opacity:.9}.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:20px;border:none;font-size:13px;cursor:pointer;transition:.15s;font-weight:400;background:#f0f0f0;color:#666}
+.tab.act{font-weight:600;color:#fff}
+input[type=text]{width:100%;padding:10px 14px;border-radius:8px;border:1px solid #ddd;font-size:14px;outline:none}
+input:focus{border-color:#2D6A4F}
+label{font-size:13px;font-weight:500;color:#555;display:block;margin-bottom:4px}
+.fld{margin-bottom:14px}
+.brow{display:flex;gap:12px;justify-content:space-between;align-items:center;padding-top:8px}
+.sec-head{font-family:'Source Serif 4',serif;font-size:17px;font-weight:600;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #eee}
+body.hi .sec-head{font-family:'Noto Sans Devanagari',serif}
+.drow{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.dlbl{width:190px;font-size:13px;font-weight:500;text-align:right;flex-shrink:0}
+.dbar{height:20px;border-radius:10px;background:#f0f0f0;overflow:hidden;flex:1;min-width:100px}
+.dfill{height:100%;border-radius:10px;transition:width .6s ease}
+.dpct{width:48px;font-size:13px;font-weight:600;text-align:right;flex-shrink:0}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.flag{padding:12px 16px;border-radius:8px;margin-bottom:10px;font-size:13px;line-height:1.6;border-left:4px solid}
+.flag.alert{background:#FFF3F0;border-left-color:#D84315;color:#BF360C}
+.flag.warn{background:#FFF8E1;border-left-color:#F9A825;color:#6D4C00}
+.flag.info{background:#F0F4FF;border-left-color:#1565C0;color:#0D47A1}
+.rtbl{width:100%;border-collapse:collapse;font-size:12px}
+.rtbl th{text-align:left;padding:8px 12px;border-bottom:2px solid #ddd;background:#f5f5f5}
+.rtbl td{padding:6px 12px;border-bottom:1px solid #eee}.rtbl .c{text-align:center}
+.lang-sel{display:flex;gap:0;border-radius:8px;overflow:hidden;border:2px solid #2D6A4F;margin-bottom:24px;width:fit-content;margin-left:auto;margin-right:auto}
+.lang-btn{padding:10px 28px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.lang-btn.act{background:#2D6A4F;color:#fff}.lang-btn:not(.act){background:#fff;color:#2D6A4F}
+.sbtn{display:block;width:100%;padding:16px;border-radius:10px;border:none;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:12px;transition:.15s;text-align:center;text-decoration:none;color:#fff}
+.sbtn:hover{opacity:.9}
+.sent-badge{display:inline-block;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;background:#D8F3DC;color:#2D6A4F;margin-top:8px}
+@media(max-width:600px){
+.dlbl{width:110px;font-size:11px}.dpct{width:36px;font-size:11px}
+.lr{gap:4px}.lb{padding:6px 8px;font-size:11px}.card{padding:18px 14px}
+.tabs{gap:4px}.tab{padding:6px 12px;font-size:11px}
+}
+@media print{.no-print{display:none!important}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+var FACILITATOR_EMAIL="621.prakash@gmail.com";
+var FACILITATOR_PHONE="919204753843";
+
+// ─── BILINGUAL LABELS ──────────────────────────────────
+var L={
+en:{
+appTitle:"Team Dynamics Assessment",org:"State Health Systems Resource Centre, Raipur",
+aboutTitle:"About This Assessment",
+aboutP1:"This assessment helps us understand our team's working style, interpersonal dynamics, and collective strengths. The insights will inform our team-building strategy and help create a more effective, collaborative work environment at SHSRC.",
+aboutP2:"The questionnaire has <strong>4 modules with 73 items</strong> and takes approximately <strong>20–25 minutes</strong>. There are no right or wrong answers — please respond based on how you actually behave, not how you think you should behave.",
+modules:"Modules:",items:"items",participant:"Participant Details",
+name:"Full Name",namePh:"Enter your full name",role:"Designation / Role",rolePh:"e.g., Programme Coordinator, Data Analyst",
+begin:"Begin Assessment →",prev:"← Previous",next:"Next Module →",
+results:"Submit & View Results",of:"of",answered:"answered",total:"total",
+resultsTitle:"Assessment Results",
+teamRole:"Primary Team Role",teamRoleSub:"Your strongest team contribution style",
+validity:"Response Validity",validityNote:"Score above 80% suggests impression management. Interpret other scores with caution.",
+flags:"Diagnostic Flags",rawTitle:"Raw Score Data",
+dimension:"Dimension",itemsH:"Items",raw:"Raw",avg:"Avg",level:"Level",
+backQ:"← Back to Questions",print:"Print Report",
+submitTitle:"Submit Your Results",
+submitNote:"Please send your results to the facilitator using any of the options below. Your results will be shown after submission.",
+submitEmail:"Send via Email",submitWA:"Send via WhatsApp",submitCopy:"Copy Results",
+submitDone:"Results Sent Successfully!",submitDoneNote:"Thank you! You can now view your results below.",
+viewResults:"View My Results ↓",
+secFiro:"Interpersonal Orientation (FIRO-B)",secWork:"Work Temperament & Style",
+secConflict:"Conflict Orientation",secCore:"Core Values & Integrity",secEquity:"Gender Sensitivity & Respect",
+chooseLang:"Choose your preferred language / अपनी भाषा चुनें",
+},
+hi:{
+appTitle:"टीम डायनामिक्स जाँच",org:"राज्य स्वास्थ्य प्रणाली संसाधन केंद्र, रायपुर",
+aboutTitle:"इस जाँच के बारे में",
+aboutP1:"यह जाँच हमारी टीम के काम करने के तरीके, आपसी तालमेल और सामूहिक ताकतों को समझने में मदद करती है। इससे मिली जानकारी SHSRC में बेहतर और मिलकर काम करने का माहौल बनाने में काम आएगी।",
+aboutP2:"इस प्रश्नावली में <strong>4 भाग और 73 सवाल</strong> हैं, जिसमें करीब <strong>20–25 मिनट</strong> लगेंगे। कोई सही या गलत जवाब नहीं है — कृपया वैसा जवाब दें जैसा आप असल में करते हैं।",
+modules:"भाग:",items:"सवाल",participant:"प्रतिभागी का विवरण",
+name:"पूरा नाम",namePh:"अपना पूरा नाम लिखें",role:"पद / भूमिका",rolePh:"जैसे, कार्यक्रम समन्वयक, डेटा विश्लेषक",
+begin:"जाँच शुरू करें →",prev:"← पिछला",next:"अगला भाग →",
+results:"जमा करें और नतीजे देखें",of:"में से",answered:"जवाब दिए",total:"कुल",
+resultsTitle:"जाँच के नतीजे",
+teamRole:"टीम में आपकी मुख्य भूमिका",teamRoleSub:"टीम में आपके योगदान की सबसे मजबूत शैली",
+validity:"जवाबों की विश्वसनीयता",validityNote:"80% से ऊपर का स्कोर बताता है कि जवाब देने वाला आदर्श छवि बना रहा है।",
+flags:"अहम संकेत",rawTitle:"विस्तृत स्कोर",
+dimension:"पहलू",itemsH:"सवाल",raw:"कच्चा",avg:"औसत",level:"स्तर",
+backQ:"← सवालों पर वापस",print:"रिपोर्ट प्रिंट करें",
+submitTitle:"अपने नतीजे जमा करें",
+submitNote:"कृपया नीचे दिए गए किसी भी तरीके से अपने नतीजे संचालक को भेजें। भेजने के बाद आप अपने नतीजे देख पाएँगे।",
+submitEmail:"ईमेल से भेजें",submitWA:"WhatsApp से भेजें",submitCopy:"नतीजे कॉपी करें",
+submitDone:"नतीजे सफलतापूर्वक भेजे गए!",submitDoneNote:"धन्यवाद! अब आप नीचे अपने नतीजे देख सकते हैं।",
+viewResults:"मेरे नतीजे देखें ↓",
+secFiro:"आपसी व्यवहार (FIRO-B)",secWork:"काम करने का तरीका और शैली",
+secConflict:"मतभेद से निपटने का तरीका",secCore:"मूल्य और ईमानदारी",secEquity:"महिलाओं के प्रति संवेदनशीलता और सम्मान",
+chooseLang:"Choose your preferred language / अपनी भाषा चुनें",
+}};
+
+var LIKERT={en:["Strongly Disagree","Disagree","Can't Say","Agree","Strongly Agree"],hi:["बिल्कुल असहमत","असहमत","कह नहीं सकते","सहमत","पूरी तरह सहमत"]};
+
+// ─── QUESTIONNAIRE DATA ──────────────────────────────
+var MODULES=[
+{id:"A",color:"#2D6A4F",icon:"🤝",
+title:{en:"Interpersonal Orientation",hi:"आपसी व्यवहार"},
+subtitle:{en:"How you relate to people at work",hi:"आप काम पर लोगों से कैसे जुड़ते हैं"},
+items:[
+{id:"A1",en:"I actively invite colleagues to join discussions, even when it is not required.",hi:"मैं साथियों को चर्चा में शामिल होने के लिए बुलाता/बुलाती हूँ, भले ही जरूरी न हो।",dim:"inclusion_expressed"},
+{id:"A2",en:"I prefer to work independently rather than in group settings.",hi:"मैं समूह में काम करने की बजाय अकेले काम करना पसंद करता/करती हूँ।",dim:"inclusion_expressed",reverse:true},
+{id:"A3",en:"I make an effort to include newer team members in informal conversations.",hi:"मैं नए साथियों को गपशप और बातचीत में शामिल करने की कोशिश करता/करती हूँ।",dim:"inclusion_expressed"},
+{id:"A4",en:"I feel uncomfortable when I am not informed about team decisions.",hi:"जब मुझे टीम के फैसलों के बारे में नहीं बताया जाता तो मुझे बुरा लगता है।",dim:"inclusion_wanted"},
+{id:"A5",en:"I am content working on tasks without being part of the core group.",hi:"मैं मुख्य ग्रुप का हिस्सा बने बिना भी काम करके खुश रहता/रहती हूँ।",dim:"inclusion_wanted",reverse:true},
+{id:"A6",en:"I naturally take charge when a group task lacks clear direction.",hi:"जब ग्रुप के काम में दिशा साफ नहीं होती, तो मैं खुद आगे बढ़कर लीड करता/करती हूँ।",dim:"control_expressed"},
+{id:"A7",en:"I am comfortable giving instructions and assigning responsibilities.",hi:"मैं निर्देश देने और जिम्मेदारियाँ बाँटने में सहज हूँ।",dim:"control_expressed"},
+{id:"A8",en:"I prefer to let others decide the course of action in meetings.",hi:"मैं मीटिंग में दूसरों को फैसला करने देना पसंद करता/करती हूँ।",dim:"control_expressed",reverse:true},
+{id:"A9",en:"I work best when my supervisor gives me clear, structured guidelines.",hi:"मैं सबसे अच्छा काम तब करता/करती हूँ जब मेरे सीनियर मुझे साफ दिशा देते हैं।",dim:"control_wanted"},
+{id:"A10",en:"I prefer autonomy over close supervision in my daily tasks.",hi:"मैं रोज के काम में किसी की निगरानी से ज्यादा आजादी से काम करना पसंद करता/करती हूँ।",dim:"control_wanted",reverse:true},
+{id:"A11",en:"I openly express appreciation when a colleague does good work.",hi:"जब कोई साथी अच्छा काम करता है तो मैं खुलकर तारीफ करता/करती हूँ।",dim:"affection_expressed"},
+{id:"A12",en:"I find it easy to build warm, personal relationships at work.",hi:"मुझे ऑफिस में अपनापन भरे रिश्ते बनाना आसान लगता है।",dim:"affection_expressed"},
+{id:"A13",en:"It matters to me that my colleagues show personal concern for my wellbeing.",hi:"मेरे लिए यह मायने रखता है कि साथी मेरी भलाई की चिंता करें।",dim:"affection_wanted"},
+{id:"A14",en:"I can perform well without emotional support from my team.",hi:"मैं टीम के भावनात्मक सहारे के बिना भी अच्छा काम कर सकता/सकती हूँ।",dim:"affection_wanted",reverse:true},
+{id:"A15",en:"I value being personally acknowledged, not just professionally recognised.",hi:"मैं सिर्फ पेशेवर मान्यता ही नहीं, बल्कि निजी तौर पर सराहे जाने को भी महत्व देता/देती हूँ।",dim:"affection_wanted"},
+]},
+{id:"B",color:"#1B4965",icon:"⚙️",
+title:{en:"Work Temperament, Style & Conflict",hi:"काम का तरीका, शैली और मतभेद"},
+subtitle:{en:"Your natural work patterns, conflict style & preferences",hi:"आपके काम करने का तरीका, मतभेद की शैली और पसंद"},
+items:[
+{id:"B1",en:"I keep detailed records and follow up on every commitment I make.",hi:"मैं पूरा रिकॉर्ड रखता/रखती हूँ और जो वादा करता/करती हूँ उस पर अमल करता/करती हूँ।",dim:"conscientiousness"},
+{id:"B2",en:"I sometimes leave tasks incomplete when something more interesting comes up.",hi:"जब कोई ज्यादा दिलचस्प काम आ जाए तो मैं कभी-कभी पहले वाला काम अधूरा छोड़ देता/देती हूँ।",dim:"conscientiousness",reverse:true},
+{id:"B3",en:"I prepare thoroughly before any meeting or presentation.",hi:"मैं किसी भी मीटिंग या प्रेजेंटेशन से पहले पूरी तैयारी करता/करती हूँ।",dim:"conscientiousness"},
+{id:"B4",en:"Deadlines motivate me; without them, I tend to procrastinate.",hi:"डेडलाइन मुझे प्रेरित करती है; इसके बिना मैं टालमटोल करता/करती हूँ।",dim:"conscientiousness",reverse:true},
+{id:"B5",en:"I enjoy exploring unconventional solutions even when standard procedures exist.",hi:"मैं नए और अलग तरीके आजमाना पसंद करता/करती हूँ, भले ही पुराने तरीके मौजूद हों।",dim:"openness"},
+{id:"B6",en:"I find frequent changes in policy or procedure energising rather than frustrating.",hi:"मुझे नीति या तरीकों में बार-बार बदलाव से परेशानी नहीं होती, बल्कि ये मुझे जोश देते हैं।",dim:"openness"},
+{id:"B7",en:"I prefer tested, proven methods over experimental approaches.",hi:"मैं नए प्रयोगों की बजाय आजमाए हुए और भरोसेमंद तरीकों को पसंद करता/करती हूँ।",dim:"openness",reverse:true},
+{id:"B8",en:"I find it difficult to refuse requests from colleagues, even when I am overburdened.",hi:"जब मैं बहुत व्यस्त होता/होती हूँ तब भी मुझे साथियों की बात मना करना मुश्किल लगता है।",dim:"agreeableness"},
+{id:"B9",en:"I prioritise harmony in the team, sometimes at the cost of expressing my real opinion.",hi:"मैं टीम में तालमेल बनाए रखता/रखती हूँ, कभी-कभी अपनी असली राय न बोलने की कीमत पर भी।",dim:"agreeableness"},
+{id:"B10",en:"I am comfortable pushing back on a senior colleague if I believe they are wrong.",hi:"अगर मुझे लगे कि कोई सीनियर गलत है, तो मैं उनसे असहमत होने में सहज हूँ।",dim:"agreeableness",reverse:true},
+{id:"B11",en:"I feel energised after collaborative brainstorming sessions.",hi:"मिलकर सोचने-विचारने के बाद मैं जोश से भरा/भरी महसूस करता/करती हूँ।",dim:"extraversion"},
+{id:"B12",en:"I prefer communicating through email or writing rather than face-to-face conversations.",hi:"मैं आमने-सामने बात करने की बजाय ईमेल या लिखकर बात करना पसंद करता/करती हूँ।",dim:"extraversion",reverse:true},
+{id:"B13",en:"I can switch between multiple priorities without losing focus.",hi:"मैं कई कामों के बीच बिना भटके आसानी से स्विच कर सकता/सकती हूँ।",dim:"adaptability"},
+{id:"B14",en:"Ambiguity in roles and responsibilities causes me significant stress.",hi:"जब भूमिका और जिम्मेदारी साफ नहीं होती, तो मुझे काफी तनाव होता है।",dim:"adaptability",reverse:true},
+{id:"B15",en:"I adjust my communication style based on whether I am speaking to field staff or senior officials.",hi:"मैं अपने बात करने का तरीका इस हिसाब से बदलता/बदलती हूँ कि सामने फील्ड स्टाफ है या सीनियर अधिकारी।",dim:"adaptability"},
+{id:"B16",en:"I believe that open disagreement in meetings leads to better decisions.",hi:"मेरा मानना है कि मीटिंग में खुलकर असहमति जताने से बेहतर फैसले होते हैं।",dim:"conflict_approach"},
+{id:"B17",en:"I tend to avoid raising contentious issues unless absolutely necessary.",hi:"मैं विवादित मुद्दे उठाने से बचता/बचती हूँ जब तक कि बिल्कुल जरूरी न हो।",dim:"conflict_approach",reverse:true},
+{id:"B18",en:"When I disagree with someone, I prefer to address it immediately rather than let it build up.",hi:"जब मैं किसी से असहमत होता/होती हूँ, तो मैं बात को बढ़ने देने की बजाय तुरंत सुलझाना चाहता/चाहती हूँ।",dim:"conflict_approach"},
+{id:"B19",en:"In a disagreement, I focus on finding a solution that works for everyone rather than winning the argument.",hi:"मतभेद में, मैं बहस जीतने की बजाय ऐसा रास्ता ढूँढता/ढूँढती हूँ जो सबके लिए ठीक हो।",dim:"conflict_resolution"},
+{id:"B20",en:"When two colleagues are in conflict, I instinctively try to mediate rather than take sides.",hi:"जब दो साथियों में झगड़ा हो, तो मैं किसी का पक्ष लेने की बजाय बीच में बातचीत कराने की कोशिश करता/करती हूँ।",dim:"conflict_resolution"},
+]},
+{id:"C",color:"#6B2737",icon:"🎯",isScenario:true,
+title:{en:"Workplace Scenarios",hi:"कार्यस्थल की स्थितियाँ"},
+subtitle:{en:"How you would respond in real situations",hi:"असली स्थितियों में आप क्या करेंगे"},
+items:[
+{id:"C1",dim:"integrity",en:"You discover a factual error in a report already submitted to the government. The error is unlikely to be noticed. You would:",hi:"आपको एक रिपोर्ट में गलती मिलती है जो सरकार को भेजी जा चुकी है। गलती पर शायद किसी का ध्यान न जाए। आप:",
+options:[{en:"Immediately inform your supervisor and request a correction",hi:"तुरंत अपने सीनियर को बताएँ और सुधार भेजने का अनुरोध करें",score:5},{en:"Correct it quietly and resubmit without drawing attention",hi:"चुपचाप सुधारें और बिना ध्यान खींचे दोबारा जमा करें",score:3},{en:"Note it for future but leave the report as is",hi:"आगे के लिए नोट करें लेकिन रिपोर्ट ऐसे ही छोड़ दें",score:1},{en:"Mention it casually to a colleague",hi:"किसी साथी से सहज रूप से बात करें कि यह मायने रखता है या नहीं",score:2}]},
+{id:"C2",dim:"emotional_stability",en:"A colleague takes credit for an idea you contributed in a meeting. You would:",hi:"एक साथी मीटिंग में आपके विचार का श्रेय ले लेता है। आप:",
+options:[{en:"Address it directly with the colleague afterwards, calmly",hi:"बाद में शांति से उस साथी से सीधे बात करें",score:5},{en:"Feel upset but let it go to avoid conflict",hi:"बुरा लगे लेकिन झगड़े से बचने के लिए छोड़ दें",score:2},{en:"Raise it publicly in the next meeting",hi:"अगली मीटिंग में सबके सामने बात रखें",score:3},{en:"Complain to other colleagues about the situation",hi:"दूसरे साथियों से इस बारे में शिकायत करें",score:1}]},
+{id:"C3",dim:"integrity",en:"You are asked to approve a field visit report that you suspect contains inflated numbers. You would:",hi:"आपसे एक फील्ड विज़िट रिपोर्ट मंजूर करने को कहा जाता है जिसमें आपको लगता है कि आँकड़े बढ़ा-चढ़ाकर लिखे गए हैं। आप:",
+options:[{en:"Approve it since field realities are complex",hi:"मंजूर करें क्योंकि फील्ड की हकीकत जटिल होती है",score:1},{en:"Ask for evidence and cross-verify with independent data",hi:"सबूत माँगें और अलग डेटा से मिलान करें",score:5},{en:"Approve but flag concerns verbally to supervisor",hi:"मंजूर करें लेकिन मौखिक रूप से सीनियर को चिंता बताएँ",score:3},{en:"Return it with written queries before deciding",hi:"फैसला लेने से पहले लिखित सवालों के साथ वापस करें",score:4}]},
+{id:"C4",dim:"conflict_scenario",en:"A senior colleague proposes a plan you believe will fail. You would:",hi:"एक सीनियर साथी ऐसी योजना रखता है जो आपके हिसाब से काम नहीं करेगी। आप:",
+options:[{en:"Present your concerns with data and suggest an alternative",hi:"डेटा के साथ अपनी चिंताएँ रखें और दूसरा रास्ता सुझाएँ",score:5},{en:"Stay silent but share views privately later",hi:"मीटिंग में चुप रहें, बाद में अलग से बात करें",score:3},{en:"Go along since seniority should be respected",hi:"मान लें क्योंकि सीनियर की बात माननी चाहिए",score:1},{en:"Express disagreement strongly, even if it creates tension",hi:"तनाव हो तो भी अपनी असहमति मजबूती से रखें",score:4}]},
+{id:"C5",dim:"gender_sensitivity",en:"A newly joined female colleague is assigned to prepare minutes for every meeting, though it is not her role. You would:",hi:"एक नई महिला साथी को हर मीटिंग के मिनट्स बनाने का काम दिया जाता है, जबकि यह उनके काम में नहीं है। आप:",
+options:[{en:"Suggest rotating this across all members regardless of gender",hi:"सुझाव दें कि यह काम बारी-बारी से सबको मिले, लिंग या पद से अलग",score:5},{en:"Consider it normal since juniors handle such tasks",hi:"सामान्य मानें क्योंकि जूनियर ऐसे काम करते हैं",score:1},{en:"Feel it is unfair but not raise it unless she complains",hi:"अनुचित लगे लेकिन जब तक वह शिकायत न करे, मुद्दा न उठाएँ",score:2},{en:"Offer to share the task to reduce her burden",hi:"बोझ कम करने के लिए उनके साथ काम बाँटने की पेशकश करें",score:3}]},
+{id:"C6",dim:"emotional_stability",en:"You are under pressure to deliver a report by tomorrow, but have a family commitment. You would:",hi:"कल तक रिपोर्ट देने का दबाव है, लेकिन घर में एक जरूरी काम भी है। आप:",
+options:[{en:"Work through the night, skip the family event",hi:"रात भर काम करें, घर का काम छोड़ दें",score:3},{en:"Negotiate a brief extension and manage both",hi:"थोड़ा समय और माँगें और दोनों सँभालें",score:5},{en:"Delegate parts to a colleague and attend family",hi:"कुछ काम साथी को सौंपें और घर जाएँ",score:4},{en:"Submit incomplete report and attend family",hi:"अधूरी रिपोर्ट जमा करें और घर जाएँ",score:2}]},
+{id:"C7",dim:"integrity",en:"A vendor offers you a small gift while you manage a procurement process. You would:",hi:"खरीद प्रक्रिया के दौरान एक विक्रेता आपको छोटा उपहार देता है। आप:",
+options:[{en:"Decline firmly and document the interaction",hi:"साफ मना करें और इस बात का रिकॉर्ड रखें",score:5},{en:"Accept since it is small and won't influence you",hi:"ले लें क्योंकि छोटा है और फैसले पर असर नहीं पड़ेगा",score:1},{en:"Decline politely but don't report it",hi:"नम्रता से मना करें लेकिन रिपोर्ट न करें",score:3},{en:"Report the vendor to the procurement committee",hi:"विक्रेता की शिकायत खरीद समिति से करें",score:4}]},
+{id:"C8",dim:"gender_sensitivity",en:"A female colleague presents a well-researched proposal. A male colleague dismisses it without engaging and redirects the conversation. You would:",hi:"एक महिला साथी अच्छी तरह तैयार किया हुआ प्रस्ताव रखती है। एक पुरुष साथी बिना सुने खारिज कर देता है और बात बदल देता है। आप:",
+options:[{en:"Intervene and ask the group to hear the proposal fully",hi:"बीच में बोलें और कहें कि पहले प्रस्ताव पूरा सुनते हैं",score:5},{en:"Privately tell the female colleague her work was good",hi:"बाद में महिला साथी को अलग से बताएँ कि उनका काम अच्छा था",score:2},{en:"Notice it but assume she will speak up if she wants",hi:"ध्यान दें लेकिन सोचें कि वह चाहे तो खुद बोलेगी",score:1},{en:"Bring it up later with the male colleague",hi:"बाद में पुरुष साथी से कहें कि उन्होंने ठीक नहीं किया",score:4}]},
+{id:"C9",dim:"conflict_scenario",en:"Two team members have ongoing conflict affecting project deadlines. As their peer, you would:",hi:"दो साथियों की लगातार खींचतान से प्रोजेक्ट की डेडलाइन प्रभावित हो रही है। उनके साथी के रूप में, आप:",
+options:[{en:"Facilitate a conversation between them to address the root cause",hi:"दोनों के बीच बैठकर बातचीत कराएँ ताकि असली वजह सामने आए",score:5},{en:"Reassign tasks to reduce their interaction",hi:"काम ऐसे बाँटें कि दोनों को कम मिलना पड़े",score:3},{en:"Escalate to a senior authority",hi:"मामला सीनियर तक पहुँचाएँ",score:2},{en:"Ignore unless it affects your own work",hi:"जब तक आपके काम पर असर न पड़े, अनदेखा करें",score:1}]},
+{id:"C10",dim:"integrity",en:"Attendance records are casually maintained, some staff mark present while arriving late. You would:",hi:"उपस्थिति रिकॉर्ड लापरवाही से भरे जा रहे हैं, कुछ लोग देर से आकर भी हाजिरी लगा रहे हैं। आप:",
+options:[{en:"Raise it formally and suggest a better system",hi:"औपचारिक रूप से उठाएँ और बेहतर सिस्टम का सुझाव दें",score:5},{en:"Follow the practice since everyone does it",hi:"वही करें जो सब कर रहे हैं",score:1},{en:"Keep your own records accurate but don't interfere",hi:"अपना रिकॉर्ड सही रखें लेकिन दूसरों में दखल न दें",score:3},{en:"Discuss with peers and agree to improve collectively",hi:"साथियों से बात करें और मिलकर सुधारने पर राजी हों",score:4}]},
+{id:"C11",dim:"gender_sensitivity",en:"A female field coordinator is bypassed by male staff who report to her male junior instead. You would:",hi:"एक महिला फील्ड कोऑर्डिनेटर को दरकिनार कर पुरुष कर्मचारी सीधे उनके पुरुष जूनियर को रिपोर्ट कर रहे हैं। आप:",
+options:[{en:"Formally reinforce the reporting structure via official communication",hi:"ऑफिशियल लेटर से रिपोर्टिंग ढाँचा दोबारा साफ करें",score:5},{en:"Advise the female coordinator to assert herself",hi:"महिला कोऑर्डिनेटर को सलाह दें कि वह खुद मजबूती दिखाएँ",score:2},{en:"Consider it a personality issue, not gender",hi:"इसे लिंग का नहीं, बल्कि स्वभाव का मुद्दा मानें",score:1},{en:"Speak informally to the staff about proper channels",hi:"कर्मचारियों से अनौपचारिक रूप से सही चैनल फॉलो करने को कहें",score:3}]},
+{id:"C12",dim:"integrity",en:"You are asked to write a positive report about a programme you believe is underperforming. You would:",hi:"आपसे एक ऐसे कार्यक्रम की अच्छी रिपोर्ट लिखने को कहा जाता है जो आपके हिसाब से ठीक नहीं चल रहा। आप:",
+options:[{en:"Write an honest assessment with evidence",hi:"सबूतों के साथ ईमानदार आकलन लिखें",score:5},{en:"Highlight positives but include concerns separately",hi:"अच्छी बातें उजागर करें लेकिन चिंताओं को अलग से शामिल करें",score:4},{en:"Write what is expected, raise concerns verbally",hi:"जो चाहिए वह लिखें, चिंताएँ मौखिक रूप से बताएँ",score:2},{en:"Write the positive report since leadership wants it",hi:"अच्छी रिपोर्ट लिखें क्योंकि ऊपर वाले यही चाहते हैं",score:1}]},
+{id:"C13",dim:"gender_sensitivity",en:"A male colleague makes an inappropriate comment about a female staff member's appearance, framed as a compliment. You would:",hi:"एक पुरुष साथी किसी महिला कर्मचारी की शक्ल-सूरत पर ऐसी टिप्पणी करता है जो तारीफ जैसी लगती है लेकिन ठीक नहीं है। आप:",
+options:[{en:"State clearly that workplace comments should focus on work, not appearance",hi:"साफ कहें कि ऑफिस में बात काम की होनी चाहिए, शक्ल-सूरत की नहीं",score:5},{en:"Laugh it off since it was a compliment",hi:"हँसी में टाल दें क्योंकि तारीफ थी",score:1},{en:"Feel uncomfortable but stay silent",hi:"बुरा लगे लेकिन चुप रहें",score:2},{en:"Change the subject to redirect the conversation",hi:"बात बदलकर दूसरी तरफ ले जाएँ",score:3}]},
+{id:"C14",dim:"conflict_scenario",en:"You and a colleague have fundamentally different views on implementing a programme. Both have merit. You would:",hi:"आपका और एक साथी का किसी कार्यक्रम को चलाने के तरीके पर बिल्कुल अलग विचार है। दोनों में दम है। आप:",
+options:[{en:"Propose a structured comparison with agreed criteria",hi:"तय मानकों पर दोनों तरीकों की तुलना का सुझाव दें",score:5},{en:"Yield to colleague to maintain the relationship",hi:"रिश्ता बचाने के लिए साथी की बात मान लें",score:2},{en:"Escalate to a senior and let them decide",hi:"सीनियर तक पहुँचाएँ और उन्हें फैसला करने दें",score:3},{en:"Insist on your approach",hi:"अपने तरीके पर अड़े रहें",score:1}]},
+{id:"C15",dim:"respect_dignity",en:"A support staff member raises a valid concern in a meeting. A senior dismisses it saying 'not your place to comment.' You would:",hi:"एक सहायक कर्मचारी (चपरासी/ड्राइवर/डेटा एंट्री) मीटिंग में सही बात उठाता है। एक सीनियर कहता है 'ये बोलना आपका काम नहीं है।' आप:",
+options:[{en:"Support the concern and say good ideas can come from anyone",hi:"बात का समर्थन करें और कहें कि अच्छे विचार किसी से भी आ सकते हैं",score:5},{en:"Agree discipline matters but suggest hearing the concern separately",hi:"मानें कि अनुशासन जरूरी है लेकिन सुझाव दें कि बात अलग से सुनी जाए",score:4},{en:"Stay silent since the senior has authority",hi:"चुप रहें क्योंकि सीनियर के पास अधिकार है",score:1},{en:"Speak to the support staff privately afterwards",hi:"बाद में सहायक कर्मचारी से अलग से बात करें",score:3}]},
+{id:"C16",dim:"conflict_scenario",en:"After a heated disagreement, a colleague stops communicating beyond the bare minimum. You would:",hi:"एक गरम बहस के बाद एक साथी आपसे जरूरत से ज्यादा बात करना बंद कर देता है। आप:",
+options:[{en:"Initiate a conversation to clear the air",hi:"माहौल साफ करने के लिए खुद बात शुरू करें",score:5},{en:"Match their behaviour and stay transactional",hi:"उनके जैसा ही व्यवहार करें, सिर्फ काम की बात",score:1},{en:"Give them space, then reconnect naturally",hi:"उन्हें समय दें, फिर धीरे-धीरे सामान्य हो जाएँ",score:4},{en:"Involve a mutual colleague to mediate",hi:"किसी तीसरे साथी से बीच-बचाव करवाएँ",score:3}]},
+{id:"C17",dim:"integrity",en:"You realise you gave incorrect information in a meeting last week. Nobody noticed. You would:",hi:"आपको पता चलता है कि पिछले हफ्ते मीटिंग में आपने गलत जानकारी दी थी। किसी ने गौर नहीं किया। आप:",
+options:[{en:"Send a correction email to all attendees",hi:"सभी को सुधार वाला ईमेल भेजें",score:5},{en:"Correct it in the next meeting without highlighting",hi:"अगली मीटिंग में बिना पुरानी गलती बताए सुधार दें",score:3},{en:"Let it pass since no visible problem",hi:"जाने दें क्योंकि कोई दिक्कत नहीं हुई",score:1},{en:"Inform only key decision-makers privately",hi:"सिर्फ अहम लोगों को अलग से बताएँ",score:4}]},
+{id:"C18",dim:"respect_dignity",en:"You overhear colleagues making dismissive jokes about the IT support team. You would:",hi:"आप सुनते हैं कि साथी IT टीम की काबिलियत पर मजाक उड़ा रहे हैं। आप:",
+options:[{en:"Point out that every team contributes and such talk is demoralising",hi:"बताएँ कि हर टीम का योगदान है और ऐसी बातें हौसला तोड़ती हैं",score:5},{en:"Join in since it is harmless humour",hi:"शामिल हो जाएँ, मजाक ही तो है",score:1},{en:"Stay silent but feel it reflects poorly",hi:"चुप रहें लेकिन सोचें कि यह अच्छा नहीं है",score:2},{en:"Mention it to the IT team lead",hi:"IT टीम लीड को बताएँ",score:3}]},
+]},
+{id:"D",color:"#5A189A",icon:"🔍",
+title:{en:"Self-Perception & Team Role",hi:"खुद को और दूसरों को कैसे देखते हैं"},
+subtitle:{en:"How you see yourself and others",hi:"आप अपने बारे में और साथियों के बारे में क्या सोचते हैं"},
+items:[
+{id:"D1",en:"I have never felt jealous of a colleague's success.",hi:"मैंने कभी किसी साथी की सफलता से जलन महसूस नहीं की।",dim:"social_desirability",sd:true},
+{id:"D2",en:"I have never spoken negatively about a colleague behind their back.",hi:"मैंने कभी किसी साथी की पीठ पीछे बुराई नहीं की।",dim:"social_desirability",sd:true},
+{id:"D3",en:"I always follow every organisational rule without exception.",hi:"मैं हमेशा बिना किसी अपवाद के हर नियम का पालन करता/करती हूँ।",dim:"social_desirability",sd:true},
+{id:"D4",en:"When under pressure, I become irritable with those around me.",hi:"दबाव में आने पर मैं आसपास के लोगों पर चिढ़ जाता/जाती हूँ।",dim:"stress_response",reverse:true},
+{id:"D5",en:"I can maintain composure even when facing unfair criticism.",hi:"गलत आलोचना होने पर भी मैं शांत रह सकता/सकती हूँ।",dim:"stress_response"},
+{id:"D6",en:"Unexpected changes to plans make me anxious.",hi:"अचानक योजना बदलने पर मुझे घबराहट होती है।",dim:"stress_response",reverse:true},
+{id:"D7",en:"I sleep well even during high-pressure work periods.",hi:"काम के भारी दबाव में भी मेरी नींद अच्छी आती है।",dim:"stress_response"},
+{id:"D8",en:"In a team, I usually ensure deadlines are met.",hi:"टीम में मैं आमतौर पर यह पक्का करता/करती हूँ कि डेडलाइन पूरी हो।",dim:"role_completer"},
+{id:"D9",en:"I am the person people come to for new ideas.",hi:"नए विचारों के लिए लोग मेरे पास आते हैं।",dim:"role_innovator"},
+{id:"D10",en:"I often mediate between different viewpoints in the team.",hi:"मैं अक्सर टीम में अलग-अलग सोच के बीच बीच का रास्ता निकालता/निकालती हूँ।",dim:"role_coordinator"},
+{id:"D11",en:"I focus on checking details and catching errors before submission.",hi:"जमा करने से पहले मैं बारीकियाँ जाँचने और गलतियाँ पकड़ने पर ध्यान देता/देती हूँ।",dim:"role_quality"},
+{id:"D12",en:"I have never made a significant mistake at work.",hi:"मैंने काम में कभी कोई बड़ी गलती नहीं की।",dim:"social_desirability",sd:true},
+{id:"D13",en:"When something goes wrong, I look for systemic causes before blaming individuals.",hi:"जब कुछ गलत हो, तो मैं किसी को दोष देने से पहले सिस्टम की खामी ढूँढता/ढूँढती हूँ।",dim:"accountability"},
+{id:"D14",en:"I take ownership of outcomes even when failure was partly due to others.",hi:"जब नाकामी में दूसरों का भी हाथ हो, तब भी मैं नतीजों की जिम्मेदारी लेता/लेती हूँ।",dim:"accountability"},
+{id:"D15",en:"I believe a person's designation should determine how much respect they receive.",hi:"मेरा मानना है कि किसी को कितना सम्मान मिले, यह उसके पद से तय होना चाहिए।",dim:"respect_dignity",reverse:true},
+{id:"D16",en:"I treat support staff with the same courtesy I show to officers.",hi:"मैं सहायक कर्मचारियों (सफाई, डेटा एंट्री, ड्राइवर) के साथ वही इज्जत से पेश आता/आती हूँ जो अधिकारियों को देता/देती हूँ।",dim:"respect_dignity"},
+{id:"D17",en:"I believe women in leadership need to prove themselves more than men.",hi:"मेरा मानना है कि लीडरशिप में महिलाओं को पुरुषों से ज्यादा खुद को साबित करना पड़ता है।",dim:"gender_sensitivity_att",reverse:true},
+{id:"D18",en:"I am equally comfortable receiving instructions from a female supervisor.",hi:"मैं महिला सीनियर से निर्देश लेने में उतना ही सहज हूँ जितना पुरुष सीनियर से।",dim:"gender_sensitivity_att"},
+{id:"D19",en:"Maternity leave should not affect how a woman's professional commitment is perceived.",hi:"मैटरनिटी लीव से किसी महिला की काम के प्रति लगन पर सवाल नहीं उठाना चाहिए।",dim:"gender_sensitivity_att"},
+{id:"D20",en:"When a woman is assertive in meetings, I see it as confidence, not aggression.",hi:"जब कोई महिला मीटिंग में अपनी बात मजबूती से रखती है, तो मैं इसे आत्मविश्वास मानता/मानती हूँ, आक्रामकता नहीं।",dim:"gender_sensitivity_att"},
+]}
+];
+
+// ─── DIMENSION METADATA ────────────────────────────
+var DIM_META={
+inclusion_expressed:{en:"Inclusion (Expressed)",hi:"शामिल करना (व्यक्त)"},inclusion_wanted:{en:"Inclusion (Wanted)",hi:"शामिल होना (चाहत)"},
+control_expressed:{en:"Control (Expressed)",hi:"नियंत्रण (व्यक्त)"},control_wanted:{en:"Control (Wanted)",hi:"नियंत्रण (चाहत)"},
+affection_expressed:{en:"Affection (Expressed)",hi:"लगाव (व्यक्त)"},affection_wanted:{en:"Affection (Wanted)",hi:"लगाव (चाहत)"},
+conscientiousness:{en:"Conscientiousness",hi:"जिम्मेदारी और अनुशासन"},openness:{en:"Openness",hi:"नई सोच के लिए खुलापन"},
+agreeableness:{en:"Agreeableness",hi:"सहमति और तालमेल"},extraversion:{en:"Extraversion",hi:"मिलनसारिता"},
+adaptability:{en:"Adaptability",hi:"बदलाव के साथ ढलना"},
+conflict_approach:{en:"Conflict Approach",hi:"मतभेद उठाने की तत्परता"},conflict_resolution:{en:"Conflict Resolution",hi:"मतभेद सुलझाने का तरीका"},
+conflict_scenario:{en:"Conflict Handling (Situational)",hi:"मतभेद से निपटना (स्थिति आधारित)"},
+integrity:{en:"Integrity & Honesty",hi:"ईमानदारी और सच्चाई"},emotional_stability:{en:"Emotional Regulation",hi:"भावनाओं पर काबू"},
+stress_response:{en:"Stress Resilience",hi:"दबाव झेलने की क्षमता"},accountability:{en:"Accountability",hi:"जवाबदेही"},
+gender_sensitivity:{en:"Gender Sensitivity (Behavioural)",hi:"महिलाओं के प्रति संवेदनशीलता (व्यवहार)"},
+gender_sensitivity_att:{en:"Gender Sensitivity (Attitudinal)",hi:"महिलाओं के प्रति संवेदनशीलता (सोच)"},
+respect_dignity:{en:"Respect & Dignity",hi:"सम्मान और इज्जत"},
+social_desirability:{en:"Response Validity",hi:"जवाबों की विश्वसनीयता"},
+role_completer:{en:"Completer/Finisher",hi:"काम पूरा करने वाला"},role_innovator:{en:"Innovator",hi:"नई सोच वाला"},
+role_coordinator:{en:"Coordinator",hi:"तालमेल बिठाने वाला"},role_quality:{en:"Quality Controller",hi:"गुणवत्ता जाँचने वाला"},
+};
+var ROLE_LABELS={
+role_completer:{en:"Completer / Finisher",hi:"काम पूरा करने वाला"},
+role_innovator:{en:"Innovator / Ideas Person",hi:"नई सोच और विचार देने वाला"},
+role_coordinator:{en:"Coordinator / Mediator",hi:"तालमेल बिठाने वाला"},
+role_quality:{en:"Quality Controller",hi:"गुणवत्ता जाँचने वाला"},
+};
+
+// ─── SCORING ─────────────────────────────────────────
+function computeScores(ans){var ds={},dc={};MODULES.forEach(function(mod){mod.items.forEach(function(item){var a=ans[item.id];if(a===undefined)return;var d=item.dim;if(!ds[d]){ds[d]=0;dc[d]=0;}if(mod.isScenario){ds[d]+=a;dc[d]++;}else{ds[d]+=(item.reverse?(6-a):a);dc[d]++;}});});var r={};Object.keys(ds).forEach(function(d){var avg=ds[d]/dc[d];r[d]={raw:ds[d],count:dc[d],avg:Math.round(avg*100)/100,pct:Math.round(((avg-1)/4)*100)};});return r;}
+function getRole(s){var roles=["role_completer","role_innovator","role_coordinator","role_quality"];var b=roles[0];roles.forEach(function(r){if(s[r]&&s[b]&&s[r].avg>s[b].avg)b=r;});return b;}
+function interp(pct){if(pct>=80)return{l:"Very High",le:"बहुत ज़्यादा",c:"#2D6A4F",bg:"#D8F3DC"};if(pct>=60)return{l:"High",le:"ज़्यादा",c:"#40916C",bg:"#E8F5E9"};if(pct>=40)return{l:"Moderate",le:"ठीक-ठाक",c:"#B8860B",bg:"#FFF8E1"};if(pct>=20)return{l:"Low",le:"कम",c:"#D84315",bg:"#FBE9E7"};return{l:"Very Low",le:"बहुत कम",c:"#B71C1C",bg:"#FFEBEE"};}
+
+function getFlags(scores){
+var f=[];
+if(scores.social_desirability&&scores.social_desirability.avg>=4.2)f.push({t:"warn",en:"High social desirability bias — responses may reflect impression management.",hi:"जवाबों में अच्छी छवि बनाने की कोशिश दिखती है।"});
+if(scores.integrity&&scores.integrity.pct<40)f.push({t:"alert",en:"Integrity below threshold — flexibility with ethical standards indicated.",hi:"ईमानदारी के संकेत कम हैं — नैतिक मानकों में लचीलापन दिखता है।"});
+if(scores.gender_sensitivity&&scores.gender_sensitivity.pct<40)f.push({t:"alert",en:"Gender sensitivity (behavioural) low — may not actively support equity.",hi:"महिलाओं के प्रति व्यवहार में संवेदनशीलता कम है।"});
+if(scores.gender_sensitivity_att&&scores.gender_sensitivity_att.pct<40)f.push({t:"alert",en:"Gender sensitivity (attitudinal) concerns — beliefs may not support equity.",hi:"महिलाओं के प्रति सोच में चिंता — बुनियादी सोच बराबरी का समर्थन नहीं करती।"});
+if(scores.respect_dignity&&scores.respect_dignity.pct<40)f.push({t:"alert",en:"Respect & dignity low — may show differential treatment by hierarchy.",hi:"सम्मान का स्कोर कम — पद के हिसाब से अलग व्यवहार कर सकता है।"});
+if(scores.conflict_approach&&scores.conflict_approach.pct<25)f.push({t:"warn",en:"Very low conflict approach — avoidance may mask unresolved issues.",hi:"मतभेद उठाने से बहुत बचता है — अनसुलझी समस्याएँ छिपी रह सकती हैं।"});
+if(scores.conflict_approach&&scores.conflict_approach.pct>85)f.push({t:"warn",en:"Very high conflict approach — may create unnecessary friction.",hi:"मतभेद की तत्परता बहुत ज्यादा — बेवजह टकराव पैदा कर सकता है।"});
+if(scores.emotional_stability&&scores.emotional_stability.pct<35)f.push({t:"info",en:"Emotional regulation may need support.",hi:"भावनाओं पर काबू में मदद की जरूरत हो सकती है।"});
+return f;}
+
+// ─── ENCODE ALL SCORES FOR FACILITATOR ─────────────
+function encodeAllScores(name,role,scores){
+var allDims=Object.keys(DIM_META);
+var obj={n:name,r:role,d:new Date().toISOString().substring(0,10),s:{}};
+allDims.forEach(function(k){if(scores[k])obj.s[k]=scores[k].pct;});
+try{return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));}catch(e){
+var plain="";allDims.forEach(function(k){if(scores[k])plain+=k.substring(0,4).toUpperCase()+":"+scores[k].pct+"|";});return plain;}}
+
+function buildFullReport(scores){
+var roleKey=getRole(scores);
+var allDims=["inclusion_expressed","inclusion_wanted","control_expressed","control_wanted","affection_expressed","affection_wanted","conscientiousness","openness","agreeableness","extraversion","adaptability","conflict_approach","conflict_resolution","conflict_scenario","integrity","emotional_stability","stress_response","accountability","gender_sensitivity","gender_sensitivity_att","respect_dignity","social_desirability"];
+var t="TEAM DYNAMICS ASSESSMENT\n========================\n";
+t+="Name: "+state.name+"\nRole: "+state.role+"\nDate: "+new Date().toLocaleDateString()+"\n\n";
+allDims.forEach(function(k){if(scores[k])t+=DIM_META[k].en+": "+scores[k].pct+"% ("+interp(scores[k].pct).l+")\n";});
+t+="\nTeam Role: "+ROLE_LABELS[roleKey].en+"\n";
+t+="\n---DATA---\n"+encodeAllScores(state.name,state.role,scores)+"\n---END---\n";
+return t;}
+
+// ─── STATE ───────────────────────────────────────────
+var state={screen:"lang",lang:"en",mod:0,answers:{},name:"",role:"",submitted:false};
+function t(k){return L[state.lang][k]||k;}
+function dl(obj){return obj[state.lang]||obj.en||"";}
+var totalItems=0;MODULES.forEach(function(m){totalItems+=m.items.length;});
+
+// ─── RENDER ──────────────────────────────────────────
+function render(){
+var app=document.getElementById("app");
+if(state.lang==="hi")document.body.classList.add("hi");else document.body.classList.remove("hi");
+if(state.screen==="lang")renderLang(app);
+else if(state.screen==="intro")renderIntro(app);
+else if(state.screen==="assess")renderAssess(app);
+else if(state.screen==="submit")renderSubmit(app);
+else if(state.screen==="results")renderResults(app);
+}
+
+function renderLang(app){
+app.innerHTML='<div style="text-align:center;padding:80px 0 20px"><div style="font-size:48px;margin-bottom:16px">📋</div><h1>Team Dynamics Assessment</h1><h1 style="font-family:\'Noto Sans Devanagari\',serif;font-size:24px;color:#444;margin-top:4px">टीम डायनामिक्स जाँच</h1><p style="font-size:14px;color:#666;margin:8px 0 40px">State Health Systems Resource Centre, Raipur<br>राज्य स्वास्थ्य प्रणाली संसाधन केंद्र, रायपुर</p><p style="font-size:16px;color:#333;margin-bottom:24px;font-weight:500">'+L.en.chooseLang+'</p><div class="lang-sel"><button class="lang-btn" onclick="state.lang=\'en\';state.screen=\'intro\';render()">English</button><button class="lang-btn" onclick="state.lang=\'hi\';state.screen=\'intro\';render()">हिन्दी</button></div></div>';}
+
+function renderIntro(app){
+var modList=MODULES.map(function(m){return '<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><span style="font-size:16px">'+m.icon+'</span><span style="font-size:13px;color:#555"><strong>'+dl(m.title)+'</strong> ('+m.items.length+' '+t("items")+')</span></div>';}).join("");
+app.innerHTML='<div style="text-align:center;padding:40px 0 20px"><div style="font-size:40px;margin-bottom:12px">📋</div><h1>'+t("appTitle")+'</h1><p class="sub">'+t("org")+'</p><div class="lang-sel" style="margin-top:12px"><button class="lang-btn '+(state.lang==="en"?"act":"")+'" onclick="state.lang=\'en\';render()">English</button><button class="lang-btn '+(state.lang==="hi"?"act":"")+'" onclick="state.lang=\'hi\';render()">हिन्दी</button></div></div><div class="card"><h2 style="font-size:17px;font-weight:600;margin-bottom:12px;font-family:\'Source Serif 4\',serif">'+t("aboutTitle")+'</h2><p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:16px">'+t("aboutP1")+'</p><p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:16px">'+t("aboutP2")+'</p><div style="background:#f8f9fa;border-radius:8px;padding:16px"><div style="font-size:13px;font-weight:600;margin-bottom:8px;color:#333">'+t("modules")+'</div>'+modList+'</div></div><div class="card"><h2 style="font-size:17px;font-weight:600;margin-bottom:16px;font-family:\'Source Serif 4\',serif">'+t("participant")+'</h2><div class="fld"><label>'+t("name")+' *</label><input type="text" id="pname" value="'+state.name+'" placeholder="'+t("namePh")+'"></div><div class="fld"><label>'+t("role")+' *</label><input type="text" id="prole" value="'+state.role+'" placeholder="'+t("rolePh")+'"></div></div><div style="text-align:center;padding-top:8px"><button class="btn" style="background:#2D6A4F;color:#fff;font-size:16px;padding:14px 48px" onclick="startAssess()">'+t("begin")+'</button></div>';}
+
+function startAssess(){var n=document.getElementById("pname").value.trim();var r=document.getElementById("prole").value.trim();if(!n||!r){alert(state.lang==="hi"?"कृपया नाम और पद दोनों भरें":"Please fill both name and role");return;}state.name=n;state.role=r;state.screen="assess";state.mod=0;render();window.scrollTo(0,0);}
+
+function renderAssess(app){
+var mod=MODULES[state.mod];var answeredAll=Object.keys(state.answers).length;
+var modAns=mod.items.filter(function(i){return state.answers[i.id]!==undefined;}).length;
+var pct=Math.round((modAns/mod.items.length)*100);
+var tabs=MODULES.map(function(m,i){return '<button class="tab '+(i===state.mod?"act":"")+'" style="'+(i===state.mod?"background:"+m.color:"")+'" onclick="state.mod='+i+';render();window.scrollTo(0,0)">'+m.icon+' '+m.id+'</button>';}).join("");
+var items="";
+mod.items.forEach(function(item,idx){
+var ans=state.answers[item.id];
+if(mod.isScenario){
+var opts=item.options.map(function(o,oi){var letters=["A","B","C","D"];var isAct=ans===o.score;return '<div class="so '+(isAct?"act":"")+'" style="'+(isAct?"background:"+mod.color+"10;border-color:"+mod.color+";border-width:2px":"")+'" onclick="answer(\''+item.id+'\','+o.score+')"><div class="ro" style="'+(isAct?"border-color:"+mod.color:"")+'">'+( isAct?'<div class="ri" style="background:'+mod.color+'"></div>':'')+'</div><span style="'+(isAct?"color:#1a1a2e;font-weight:500":"color:#444")+'"><strong style="color:'+mod.color+';margin-right:6px">'+letters[oi]+'.</strong>'+dl(o)+'</span></div>';}).join("");
+items+='<div class="qb"><div class="qt"><span class="qn" style="color:'+mod.color+'">'+item.id+'.</span>'+dl(item)+'</div>'+opts+'</div>';
+}else{
+var liks=LIKERT[state.lang].map(function(label,li){var val=li+1;var isAct=ans===val;return '<button class="lb '+(isAct?"act":"")+'" style="'+(isAct?"border-color:"+mod.color+";border-width:2px;background:"+mod.color+"15;color:"+mod.color:"")+'" onclick="answer(\''+item.id+'\','+val+')">'+label+'</button>';}).join("");
+items+='<div class="qb"><div class="qt"><span class="qn" style="color:'+mod.color+'">'+item.id+'.</span>'+dl(item)+'</div><div class="lr">'+liks+'</div></div>';}});
+var navP=state.mod>0?'<button class="btn" style="background:#f0f0f0;color:#333" onclick="state.mod--;render();window.scrollTo(0,0)">'+t("prev")+'</button>':'<div></div>';
+var isLast=state.mod===MODULES.length-1;
+var navN=isLast?'<button class="btn" style="background:'+(answeredAll>=totalItems?"#2D6A4F":"#ccc")+';color:#fff;padding:14px 36px" '+(answeredAll<totalItems?"disabled":"")+' onclick="state.screen=\'submit\';render();window.scrollTo(0,0)">'+t("results")+' ('+answeredAll+'/'+totalItems+')</button>':'<button class="btn" style="background:'+mod.color+';color:#fff" onclick="state.mod++;render();window.scrollTo(0,0)">'+t("next")+'</button>';
+app.innerHTML='<div class="tabs">'+tabs+'<span style="margin-left:auto;font-size:12px;color:#888;align-self:center">'+answeredAll+'/'+totalItems+' '+t("total")+'</span></div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:#888">'+modAns+' '+t("of")+' '+mod.items.length+' '+t("answered")+'</span><span style="font-size:12px;color:'+mod.color+';font-weight:600">'+pct+'%</span></div><div class="pbar"><div class="pfill" style="width:'+pct+'%;background:linear-gradient(90deg,'+mod.color+','+mod.color+'bb)"></div></div><div class="card card-top" style="--mc:'+mod.color+';margin-top:16px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="font-size:24px">'+mod.icon+'</span><div><div class="mtitle" style="color:'+mod.color+'">'+dl(mod.title)+'</div><div class="msub">'+dl(mod.subtitle)+'</div></div></div>'+items+'</div><div class="brow">'+navP+navN+'</div>';}
+
+function answer(id,val){state.answers[id]=val;render();}
+
+// ─── SUBMIT SCREEN (BEFORE RESULTS) ─────────────────
+function renderSubmit(app){
+var scores=computeScores(state.answers);
+var report=buildFullReport(scores);
+var subj="Team Assessment - "+state.name+" - SHSRC";
+var sentClass=state.submitted?'<div class="sent-badge">✅ '+(state.lang==="hi"?"भेज दिया गया":"Sent")+'</div>':"";
+app.innerHTML='<div style="text-align:center;padding:30px 0 10px"><div style="font-size:48px;margin-bottom:12px">📤</div><h1>'+t("submitTitle")+'</h1><p style="font-size:14px;color:#666;margin-top:8px">'+state.name+' · '+state.role+'</p></div><div class="card" style="border-top:3px solid #2D6A4F"><p style="font-size:15px;color:#444;margin-bottom:20px;line-height:1.7;text-align:center">'+t("submitNote")+'</p><button class="sbtn" style="background:#2D6A4F" onclick="doEmail()">📧 '+t("submitEmail")+'</button><button class="sbtn" style="background:#25D366" onclick="doWhatsApp()">💬 '+t("submitWA")+'</button><button class="sbtn" style="background:#1B4965" onclick="doCopy()" id="copyBtn">📋 '+t("submitCopy")+'</button>'+sentClass+'</div>'+(state.submitted?'<div style="text-align:center"><div class="card" style="background:#f0faf4;border:2px solid #2D6A4F"><p style="font-size:16px;font-weight:600;color:#2D6A4F;margin-bottom:8px">'+t("submitDone")+'</p><p style="font-size:14px;color:#555">'+t("submitDoneNote")+'</p><button class="btn" style="background:#2D6A4F;color:#fff;margin-top:16px;font-size:16px;padding:14px 48px" onclick="state.screen=\'results\';render();window.scrollTo(0,0)">'+t("viewResults")+'</button></div></div>':'<div style="text-align:center;padding-top:12px"><button class="btn" style="background:#f0f0f0;color:#555" onclick="state.screen=\'assess\';render();window.scrollTo(0,0)">'+t("backQ")+'</button></div>');}
+
+function doEmail(){
+var scores=computeScores(state.answers);var report=buildFullReport(scores);
+var subj=encodeURIComponent("Team Assessment - "+state.name+" - SHSRC");
+var body=encodeURIComponent(report);
+window.location.href="mailto:"+FACILITATOR_EMAIL+"?subject="+subj+"&body="+body;
+state.submitted=true;setTimeout(function(){render();},500);}
+
+function doWhatsApp(){
+var scores=computeScores(state.answers);var report=buildFullReport(scores);
+var text=encodeURIComponent(report);
+window.open("https://wa.me/"+FACILITATOR_PHONE+"?text="+text,"_blank");
+state.submitted=true;setTimeout(function(){render();},500);}
+
+function doCopy(){
+var scores=computeScores(state.answers);var report=buildFullReport(scores);
+var full="TO: "+FACILITATOR_EMAIL+"\n\n"+report;
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(full).then(function(){
+var btn=document.getElementById("copyBtn");btn.innerHTML="✅ "+(state.lang==="hi"?"कॉपी हो गया!":"Copied!");btn.style.background="#2D6A4F";
+state.submitted=true;setTimeout(function(){render();},1500);});}
+else{var ta=document.createElement("textarea");ta.value=full;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");state.submitted=true;setTimeout(function(){render();},500);}catch(e){alert("Copy failed");}document.body.removeChild(ta);}}
+
+// ─── RESULTS SCREEN ─────────────────────────────────
+function renderResults(app){
+var scores=computeScores(state.answers);var roleKey=getRole(scores);
+var fK=["inclusion_expressed","inclusion_wanted","control_expressed","control_wanted","affection_expressed","affection_wanted"];
+var wK=["conscientiousness","openness","agreeableness","extraversion","adaptability"];
+var cK=["conflict_approach","conflict_resolution","conflict_scenario"];
+
+function dimBar(dim){var s=scores[dim];if(!s)return"";var ip=interp(s.pct);var lbl=DIM_META[dim]?dl(DIM_META[dim]):dim;var lvl=state.lang==="hi"?ip.le:ip.l;return '<div class="drow"><div class="dlbl">'+lbl+'</div><div class="dbar"><div class="dfill" style="width:'+Math.max(s.pct,3)+'%;background:linear-gradient(90deg,'+ip.c+'cc,'+ip.c+')"></div></div><div class="dpct" style="color:'+ip.c+'">'+s.pct+'%</div><span class="tag" style="background:'+ip.bg+';color:'+ip.c+'">'+lvl+'</span></div>';}
+function section(title,dims){return '<div style="margin-bottom:28px"><div class="sec-head">'+title+'</div>'+dims.map(dimBar).join("")+'</div>';}
+
+app.innerHTML='<div style="text-align:center;margin-bottom:28px"><h1>'+t("resultsTitle")+'</h1><p style="font-size:14px;color:#666">'+state.name+' · '+state.role+' · SHSRC Raipur</p></div><div class="card">'+section("🤝 "+t("secFiro"),fK)+section("⚙️ "+t("secWork"),wK)+section("⚔️ "+t("secConflict"),cK)+'<div style="margin-bottom:28px"><div class="sec-head">🏷️ '+t("teamRole")+'</div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f0faf4;border-radius:8px"><span style="font-size:28px">⭐</span><div><div style="font-size:16px;font-weight:600;color:#2D6A4F">'+dl(ROLE_LABELS[roleKey])+'</div><div style="font-size:13px;color:#666">'+t("teamRoleSub")+'</div></div></div></div></div><div style="display:flex;gap:12px;justify-content:center;padding-top:16px" class="no-print"><button class="btn" style="background:#1B4965;color:#fff" onclick="window.print()">🖨️ '+t("print")+'</button></div>';}
+
+render();
+</script>
+</body>
+</html>
